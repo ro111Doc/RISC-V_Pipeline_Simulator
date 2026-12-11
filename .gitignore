@@ -1,0 +1,41 @@
+# ==========================================================
+# 本仓库只提交「成员 B」负责的文件（白名单模式）
+# 其余内容：A 的代码、Qt 构建产物、IDE 配置、编译生成物一律忽略
+# 文件位置：仓库根目录 .gitignore
+# ==========================================================
+
+# ---- 1. 先忽略根目录下的一切 ----
+/*
+
+# ---- 2. 放行 .gitignore 自身与需要的四个目录 ----
+# 目录必须先放行，否则 Git 不会进入目录内部继续比对
+!/.gitignore
+!/include/
+!/src/
+!/gui/
+!/tests/
+
+# ---- 3. 目录内部重新忽略全部 ----
+/include/*
+/src/*
+/gui/*
+/tests/*
+
+# ---- 4. 逐个放行需要提交的文件 ----
+# 冒险检测 / 分支预测 / 统计
+!/include/hazard_unit.h
+!/include/branch_predictor.h
+!/include/statistics.h
+
+!/src/hazard_unit.cpp
+!/src/branch_predictor.cpp
+!/src/statistics.cpp
+
+# 流水线可视化面板
+!/gui/pipeline_widget.h
+!/gui/pipeline_widget.cpp
+
+# 测试程序、测试驱动与测试报告
+!/tests/test_programs.asm
+!/tests/test_simulator.cpp
+!/tests/test_report.md
