@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1440</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>RISC-V Pipeline Simulator</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QLabel" name="titleLabel">
+      <property name="text">
+       <string>RISC-V 五级流水线模拟器</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="controlLayout">
+      <item>
+       <widget class="QPushButton" name="openButton">
+        <property name="text">
+         <string>打开文件</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="saveButton">
+        <property name="text">
+         <string>保存文件</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exampleButton">
+        <property name="text">
+         <string>加载示例</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="assembleButton">
+        <property name="text">
+         <string>汇编装载</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="stepButton">
+        <property name="text">
+         <string>单周期执行</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="runButton">
+        <property name="text">
+         <string>连续运行</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pauseButton">
+        <property name="text">
+         <string>暂停</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="resetButton">
+        <property name="text">
+         <string>复位</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="modeComboBox">
+        <item>
+         <property name="text">
+          <string>Baseline</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Forwarding</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1-bit Predictor</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2-bit Predictor</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="compareButton">
+        <property name="text">
+         <string>性能对比</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QSplitter" name="mainSplitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QWidget" name="leftPanel">
+       <layout class="QVBoxLayout" name="leftLayout">
+        <item>
+         <widget class="QGroupBox" name="sourceGroup">
+          <property name="title">
+           <string>汇编代码编辑器</string>
+          </property>
+          <layout class="QVBoxLayout" name="sourceLayout">
+           <item>
+            <widget class="QPlainTextEdit" name="sourceEdit"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="machineGroup">
+          <property name="title">
+           <string>指令存储器 / 机器码</string>
+          </property>
+          <layout class="QVBoxLayout" name="machineLayout">
+           <item>
+            <widget class="QTableWidget" name="machineTable"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="centerPanel">
+       <layout class="QVBoxLayout" name="centerLayout">
+        <item>
+         <widget class="QGroupBox" name="pipelineGroup">
+          <property name="title">
+           <string>五级流水线动态可视化</string>
+          </property>
+          <layout class="QVBoxLayout" name="pipelineLayout"/>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="logGroup">
+          <property name="title">
+           <string>流水线事件日志</string>
+          </property>
+          <layout class="QVBoxLayout" name="logLayout">
+           <item>
+            <widget class="QPlainTextEdit" name="logEdit">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="rightPanel">
+       <layout class="QVBoxLayout" name="rightLayout">
+        <item>
+         <widget class="QGroupBox" name="statsGroup">
+          <property name="title">
+           <string>性能统计</string>
+          </property>
+          <layout class="QVBoxLayout" name="statsLayout">
+           <item>
+            <widget class="QTableWidget" name="statsTable"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTabWidget" name="dataTabs">
+          <widget class="QWidget" name="registerTab">
+           <attribute name="title">
+            <string>寄存器</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="registerLayout">
+            <item>
+             <widget class="QTableWidget" name="registerTable"/>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="memoryTab">
+           <attribute name="title">
+            <string>数据存储器</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="memoryLayout">
+            <item>
+             <widget class="QLineEdit" name="memoryAddressEdit">
+              <property name="text">
+               <string>0x00000000</string>
+              </property>
+              <property name="placeholderText">
+               <string>输入起始地址</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="memoryRefreshButton">
+              <property name="text">
+               <string>查看内存</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="memoryTable"/>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="statusLabel">
+      <property name="text">
+       <string>就绪 | Cycle: 0 | PC: 0x00000000</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
